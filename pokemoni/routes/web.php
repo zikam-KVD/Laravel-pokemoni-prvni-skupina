@@ -10,6 +10,9 @@ Route::get(
     "/video-youtube", [PageController::class, "showVideo"]
 )->name("odkaz-s-videm");
 
+Route::get("/pokemons", [PageController::class, "showPokemons"])->name("ukazPokemony");
+Route::get("/pokemon/{id}", [PageController::class, "showPokemon"])->name("ukazPokemona");
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),

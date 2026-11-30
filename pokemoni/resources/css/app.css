@@ -5,3 +5,14 @@
 [x-cloak] {
     display: none;
 }
+
+.main-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    margin-top: 5rem;
+}
+
+.main-wrapper div.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
