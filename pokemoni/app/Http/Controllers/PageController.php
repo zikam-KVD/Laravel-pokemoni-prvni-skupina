@@ -42,4 +42,22 @@ class PageController extends Controller
         */
         return view("pokemon", compact("pokemon"));
     }
+
+    public function editPokemon(int $id, Request $request)
+    {
+        $pokemon = Pokemon::find($id);
+
+        $request->validate([
+            ["name" => "required|string|max:32|unique:pokemons,name"],
+            ["previousId" => "required|exists:pokemons,id"],
+            ["nextId" => "required|exists:pokemons,id"],
+        ]);
+
+        $pokemon->name = $request->input("name");
+        $pokemon->previous_id = $request->input("previousId");
+        $pokemon->next_id = $request->input("nextId");
+        $pokemon->save();
+
+        return back()->with("uspech", "Pokémon " . $pokemon->name . " upraven.");
+    }
 }

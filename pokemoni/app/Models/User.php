@@ -15,8 +15,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     use HasApiTokens;
-    use HasRoles;
-    
+    use HasRoles;    
 
     /** @use HasFactory<UserFactory> */
     use HasFactory;

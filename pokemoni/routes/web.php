@@ -21,4 +21,14 @@ Route::middleware([
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+
+    Route::view("/pokemon/edit/{id}", "edit-pokemon")->name("edit-pokemona");
+    Route::post(
+        "/pokemon/edit/opravdu/{id}", 
+        [
+            PageController::class, 
+            "editPokemon",
+        ]
+    )->name("uprav-pokemona");
+
 });

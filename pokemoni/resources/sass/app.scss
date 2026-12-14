@@ -1,5 +1,7 @@
 .main-wrapper {
     max-width: 1200px;
+    position: relative;
+
     div.grid {
         @media(max-width: 800px) {
             grid-template-columns: repeat(2, 1fr);
@@ -26,5 +28,12 @@
     img {
         max-width: 150px;
     }
+
+    .pokemon-admin {
+        position: absolute;
+        top: 0px;
+        right: 5px;
+        border: 1px solid red;
+    }    
 }
 

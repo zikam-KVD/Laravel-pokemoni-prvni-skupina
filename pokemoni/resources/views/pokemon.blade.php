@@ -17,5 +17,11 @@
                     </a>                    
                 </p>
             @endif
+
+            @auth
+                <a class="pokemon-admin" href="{{ route('edit-pokemona', [$pokemon->id]) }}">
+                    EDITUJ
+                </a>
+            @endauth
         </div>
 </x-guest-layout>
